@@ -1,0 +1,83 @@
+{
+  "name": "vahan-saathi-desk",
+  "version": "1.0.0",
+  "description": "Vehicle document renewal and reminder desk for Vahan Saathi",
+  "main": "electron/main.js",
+  "author": "Vahan Saathi",
+  "license": "UNLICENSED",
+  "scripts": {
+    "prestart": "npm run rebuild:electron",
+    "start": "electron .",
+    "predev": "npm run rebuild:electron",
+    "dev": "electron .",
+    "preserver": "npm run rebuild:node",
+    "server": "node server/index.js",
+    "pretest": "npm run rebuild:node",
+    "test": "node --test",
+    "rebuild:electron": "electron-rebuild --which-module better-sqlite3",
+    "rebuild:node": "npm rebuild better-sqlite3",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.5.0",
+    "node-cron": "^4.6.2"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "in.vahansaathi.desk",
+    "productName": "Vahan Saathi Desk",
+    "directories": {
+      "output": "release",
+      "buildResources": "public/assets"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "public/**/*",
+      "package.json",
+      "!.env",
+      "!data/**/*",
+      "!node_modules/.cache/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Vahan-Saathi-Desk-${version}-Portable.exe"
+    }
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1",
+    "minimatch": "^11.0.28",
+    "semver": "^7.8.6"
+  }
+}
